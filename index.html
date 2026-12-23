@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Solar System Simulation — Three.js</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Initializing Solar System…</div>
+  </div>
+
+  <!-- Three.js WebGL Mount -->
+  <div id="canvas-container"></div>
+
+  <!-- 3D Projected Planet Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Subtle Cinematic Vignette -->
+  <div class="vignette"></div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="brand-card">
+      <div class="brand-orb"></div>
+      <div>
+        <div class="brand-title">Solar System</div>
+        <div class="brand-subtitle">Interactive 3D Orrery · NASA Fact Sheet</div>
+      </div>
+    </div>
+
+    <div class="telemetry-card">
+      <div class="telemetry-item">
+        <span class="telemetry-label">Focus</span>
+        <span id="focus-status" class="telemetry-value">System</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">Sim Date</span>
+        <span id="sim-date" class="telemetry-value">2026-12-19</span>
+      </div>
+      <div class="telemetry-item hide-sm">
+        <span class="telemetry-label">FPS</span>
+        <span id="fps-value" class="telemetry-value">60</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Planet Selector Rail -->
+  <nav id="planet-rail" class="planet-rail" aria-label="Celestial bodies"></nav>
+
+  <!-- Slide-in Planet Information Drawer -->
+  <aside id="info-panel" class="info-panel" aria-live="polite">
+    <div class="info-header">
+      <div>
+        <div class="info-badge">
+          <span id="info-swatch" class="rail-swatch"></span>
+          <span id="info-class">Terrestrial Planet</span>
+        </div>
+        <h2 id="info-name" class="info-name">Earth</h2>
+        <div id="info-distance" class="info-subtitle">149.6M km (1.00 AU)</div>
+      </div>
+      <button id="btn-close-info" type="button" class="icon-btn" aria-label="Close panel" title="Close (Esc)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="info-body">
+      <p id="info-description" class="info-description"></p>
+      <div id="info-metrics" class="metrics-grid"></div>
+      <div class="info-highlights">
+        <strong>Highlight:</strong> <span id="info-highlight"></span>
+      </div>
+    </div>
+
+    <div class="info-footer">
+      <div class="nav-pair">
+        <button id="btn-prev-planet" type="button" class="btn-pill" title="Previous (←)">‹ Prev</button>
+        <button id="btn-next-planet" type="button" class="btn-pill" title="Next (→)">Next ›</button>
+      </div>
+      <button id="btn-overview" type="button" class="btn-pill primary" title="Reset View (R)">Overview</button>
+    </div>
+  </aside>
+
+  <!-- Subtle Controls Hint -->
+  <div id="hint-toast" class="hint-toast">
+    Drag to orbit · Scroll to zoom · Shift-drag to pan · Click any planet · Space to pause
+  </div>
+
+  <!-- Bottom Control Dock -->
+  <div class="control-dock" role="toolbar" aria-label="Simulation controls">
+    <button id="btn-play-pause" type="button" class="play-btn" aria-label="Pause simulation" title="Pause (Space)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>
+    </button>
+
+    <div class="dock-divider"></div>
+
+    <div class="speed-control">
+      <span class="speed-label">Speed</span>
+      <input id="speed-slider" type="range" class="speed-slider" min="0" max="100" step="0.5" value="58" aria-label="Time acceleration" />
+      <span id="speed-value" class="speed-value">10×</span>
+    </div>
+
+    <div class="preset-group">
+      <button type="button" class="chip-btn" data-speed="1">1×</button>
+      <button type="button" class="chip-btn active" data-speed="10">10×</button>
+      <button type="button" class="chip-btn" data-speed="50">50×</button>
+      <button type="button" class="chip-btn" data-speed="200">200×</button>
+    </div>
+
+    <div class="dock-divider"></div>
+
+    <div class="toggle-group">
+      <button id="toggle-orbits" type="button" class="chip-btn active" title="Toggle orbit paths">Orbits</button>
+      <button id="toggle-labels" type="button" class="chip-btn active" title="Toggle planet labels">Labels</button>
+      <button id="toggle-belt" type="button" class="chip-btn active" title="Toggle asteroid belt">Belt</button>
+      <button id="toggle-tour" type="button" class="chip-btn" title="Cinematic fly-through tour (T)">Tour</button>
+      <button id="btn-reset-view" type="button" class="chip-btn" title="Reset camera (R)">Reset</button>
+    </div>
+  </div>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Modular Simulation Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

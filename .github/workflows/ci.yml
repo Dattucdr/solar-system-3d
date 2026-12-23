@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify required files and asset references
+        run: |
+          test -f index.html
+          test -f css/styles.css
+          for f in js/data.js js/textures.js js/controls.js js/scene.js js/ui.js js/main.js; do
+            test -f "$f"
+            grep -q "$f" index.html
+          done
+          grep -q "css/styles.css" index.html
+
+      - name: Syntax check JavaScript files
+        run: |
+          for f in js/*.js; do
+            node --check "$f"
+          done

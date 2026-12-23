@@ -1,0 +1,24 @@
+# Dependencies & local tooling
+node_modules/
+
+# Netlify local state
+.netlify/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
